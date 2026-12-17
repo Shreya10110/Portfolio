@@ -11,7 +11,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const landingPage = document.getElementById('landing-entrance-page');
   let landingDismissed = false;
 
-  window.dismissLandingPage = function() {
+  window.dismissLandingPage = function () {
     if (landingDismissed || !landingPage) return;
     landingDismissed = true;
     landingPage.classList.add('dismissed');
@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // --- 2. Continuous Parallax Side Watermark System ---
   const leftWatermarkCol = document.querySelector('.watermark-side-left');
   const rightWatermarkCol = document.querySelector('.watermark-side-right');
-  
+
   if (leftWatermarkCol || rightWatermarkCol) {
     window.addEventListener('scroll', () => {
       const scrollY = window.scrollY;
@@ -378,7 +378,7 @@ const SHREYA_KNOWLEDGE_BASE = [
   },
   {
     keywords: ["citycare", "city care", "hospital", "patient", "prescription", "doctor", "health"],
-    response: "🏥 <strong>CityCare</strong> is an AI-enabled Hospital Management System with role-based access, appointment scheduling, digital prescription workflows, and Gemini RAG assistance.<br/>👉 <a href='https://citycare-frontend.onrender.com/login' target='_blank'>Live Demo</a>"
+    response: "🏥 <strong>CityCare</strong> is an AI-Powered Healthcare Management System with 4 role-based portals (Patient, Doctor, Hospital, Admin), multi-level verification, voice-assisted appointment booking, automated PDF prescriptions, and a patient-specific pgvector + Gemini RAG assistant with source citations.<br/>👉 <a href='https://citycare-frontend.onrender.com/login' target='_blank'>Live Demo</a>"
   },
   {
     keywords: ["warehouse", "inventory", "logistics", "fulfillment", "shipping"],
@@ -470,7 +470,7 @@ SHREYA'S FULL PROFILE:
 - **Internship:** ML Engineer Intern at Leading India Pvt. Ltd. (Noida) — Jan to Apr 2026. Built an attention-weighted ensemble CNN (MobileNetV2 + EfficientNetB0 + Custom CNN) for brain tumor MRI classification achieving 97–98% validation accuracy with Grad-CAM heatmaps for Explainable AI.
 - **Flagship Projects:**
   1. **KisanBandhu** — RAG Agricultural Advisory Platform using LangChain, FAISS, FLAN-T5 LLM, PyPDF. Live: https://kisan-bandhu-4wlq.onrender.com/
-  2. **CityCare** — AI-powered Hospital Management System with Gemini RAG, role-based access, appointment scheduling, digital prescriptions, Cloudinary storage. Live: https://citycare-frontend.onrender.com/login
+  2. **CityCare** — AI-Powered Healthcare Management System with 4 role-based portals (Patient, Doctor, Hospital, Admin), multi-level verification, voice-assisted appointment booking, automated PDF prescriptions, and a patient-specific pgvector + Gemini RAG assistant with source citations. Built with Python, FastAPI, React.js, PostgreSQL, Supabase, pgvector, Gemini API, JWT, bcrypt. Live: https://citycare-frontend.onrender.com/login
   3. **Multi-Warehouse Management System** — Cloud logistics platform with shift control centre, multi-role access, manager approval queues, automated shipping labels. Built with React, FastAPI, PostgreSQL, Supabase, JWT. Live: https://warehouse-frontend-v2cu.onrender.com
 - **Research Publications (3):**
   1. *AI Pose Estimation for Exercise Error Detection in Telerehabilitation* — ARET Conference (Scopus-indexed)
@@ -647,8 +647,8 @@ function formatGeminiResponse(rawText) {
 
   // 6. Headings: ### → <h4>, ## → <h3>, # → <h3>
   text = text.replace(/^### (.+)$/gm, '<h4 class="chat-heading">$1</h4>');
-  text = text.replace(/^## (.+)$/gm,  '<h3 class="chat-heading">$1</h3>');
-  text = text.replace(/^# (.+)$/gm,   '<h3 class="chat-heading">$1</h3>');
+  text = text.replace(/^## (.+)$/gm, '<h3 class="chat-heading">$1</h3>');
+  text = text.replace(/^# (.+)$/gm, '<h3 class="chat-heading">$1</h3>');
 
   // 7. Numbered lists: lines starting with "1. ", "2. " etc.
   text = text.replace(/^(\d+)\. (.+)$/gm, '<div class="chat-list-item"><span class="chat-list-num">$1.</span> $2</div>');
